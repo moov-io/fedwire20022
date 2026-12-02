@@ -1,3 +1,9 @@
+## v0.3.7 (Released 2026-12-02)
+
+BUILD
+
+- Update the Go dependencies to their latest versions, including moov-io/base v0.68.4
+
 ## v0.3.6 (Released 2026-11-23)
 
 BUG FIXES
