@@ -17,10 +17,10 @@ func AddError(errs *base.ErrorList, fieldName string, err error) {
 	if err != nil {
 		if el, ok := err.(base.ErrorList); ok {
 			for indx := range el {
-				errs.Add(el[indx])
+				errs.Add(fmt.Errorf("%s: %w", fieldName, el[indx]))
 			}
 		} else {
-			errs.Add(fmt.Errorf("%v: %v", fieldName, err))
+			errs.Add(fmt.Errorf("%s: %w", fieldName, err))
 		}
 	}
 }
@@ -75,7 +75,7 @@ func ValidateLength(value string, length int) error {
 func ValidateMinLength(value string, minLength int) error {
 	var strLength = utf8.RuneCountInString(value)
 	if strLength < minLength {
-		return fmt.Errorf("%s fails validation with length %v >= required minLength %v", value, strLength, minLength)
+		return fmt.Errorf("%s fails validation with length %v < required minLength %v", value, strLength, minLength)
 	}
 	return nil
 }
@@ -83,35 +83,35 @@ func ValidateMinLength(value string, minLength int) error {
 func ValidateMaxLength(value string, maxLength int) error {
 	var strLength = utf8.RuneCountInString(value)
 	if strLength > maxLength {
-		return fmt.Errorf("%s fails validation with length %v <= required maxLength %v", value, strLength, maxLength)
+		return fmt.Errorf("%s fails validation with length %v > required maxLength %v", value, strLength, maxLength)
 	}
 	return nil
 }
 
 func ValidateMinInclusive[N cmp.Ordered](value N, minValue N) error {
 	if value < minValue {
-		return fmt.Errorf("%v fails validation as it is >= minInclusive %v", value, minValue)
+		return fmt.Errorf("%v fails validation as it is < minInclusive %v", value, minValue)
 	}
 	return nil
 }
 
 func ValidateMaxInclusive[N cmp.Ordered](value N, maxValue N) error {
 	if value > maxValue {
-		return fmt.Errorf("%v fails validation as it is <= maxInclusive %v", value, maxValue)
+		return fmt.Errorf("%v fails validation as it is > maxInclusive %v", value, maxValue)
 	}
 	return nil
 }
 
 func ValidateMinExclusive[N cmp.Ordered](value N, minValue N) error {
 	if value <= minValue {
-		return fmt.Errorf("%v fails validation as it is > minExclusive %v", value, minValue)
+		return fmt.Errorf("%v fails validation as it is <= minExclusive %v", value, minValue)
 	}
 	return nil
 }
 
 func ValidateMaxExclusive[N cmp.Ordered](value N, maxValue N) error {
 	if value >= maxValue {
-		return fmt.Errorf("%v fails validation as it is < maxExclusive %v", value, maxValue)
+		return fmt.Errorf("%v fails validation as it is >= maxExclusive %v", value, maxValue)
 	}
 	return nil
 }
@@ -121,7 +121,7 @@ func ValidateFractionDigits(value string, maxValue int) error {
 	if len(splt) > 1 {
 		var strLength = utf8.RuneCountInString(splt[1])
 		if strLength > maxValue {
-			return fmt.Errorf("%s fails validation with length %v <= required fractionDigits %v", value, strLength, maxValue)
+			return fmt.Errorf("%s fails validation with length %v > required fractionDigits %v", value, strLength, maxValue)
 		}
 	}
 	return nil
@@ -149,7 +149,7 @@ func ValidateTotalDigits(value string, maxValue int) error {
 	str = strings.ReplaceAll(str, ".", "")
 	var strLength = utf8.RuneCountInString(str)
 	if strLength > maxValue {
-		return fmt.Errorf("%s fails validation with length %v <= required totalDigits %v", value, strLength, maxValue)
+		return fmt.Errorf("%s fails validation with length %v > required totalDigits %v", value, strLength, maxValue)
 	}
 	return nil
 }
@@ -167,6 +167,22 @@ func ValidateChoice(count int, names ...string) error {
 func ValidateChoiceAtLeastOne(count int, names ...string) error {
 	if count < 1 {
 		return fmt.Errorf("requires one or more of (%s), found %d", strings.Join(names, ", "), count)
+	}
+	return nil
+}
+
+// ValidateMinOccurs checks that a repeating element meets its XSD minOccurs bound.
+func ValidateMinOccurs(count, minOccurs int) error {
+	if count < minOccurs {
+		return fmt.Errorf("requires at least %d occurrence(s), found %d", minOccurs, count)
+	}
+	return nil
+}
+
+// ValidateMaxOccurs checks that a repeating element does not exceed its XSD maxOccurs bound.
+func ValidateMaxOccurs(count, maxOccurs int) error {
+	if count > maxOccurs {
+		return fmt.Errorf("allows at most %d occurrence(s), found %d", maxOccurs, count)
 	}
 	return nil
 }

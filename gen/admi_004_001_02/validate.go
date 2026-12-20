@@ -3,6 +3,8 @@
 package admi_004_001_02
 
 import (
+	"fmt"
+
 	"github.com/moov-io/base"
 	"github.com/moov-io/fedwire20022/pkg/fedwire"
 )
@@ -24,10 +26,11 @@ func (v Document) Validate() error {
 func (v Event2) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "Event2"
+
 	fedwire.AddError(&errs, baseName+".EvtCd", v.EvtCd.Validate())
 	if v.EvtParam != nil {
 		for indx := range v.EvtParam {
-			fedwire.AddError(&errs, baseName+".EvtParam", v.EvtParam[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.EvtParam[%d]", baseName, indx), v.EvtParam[indx].Validate())
 		}
 	}
 	if v.EvtDesc != nil {
@@ -45,6 +48,7 @@ func (v Event2) Validate() error {
 func (v SystemEventNotificationV02) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "SystemEventNotificationV02"
+
 	fedwire.AddError(&errs, baseName+".EvtInf", v.EvtInf.Validate())
 	if errs.Empty() {
 		return nil

@@ -23,7 +23,7 @@ import (
                 {{- end }}
 		{{- with .ComplexType }}
 			{{- with .Choice }}{{ template "choiceCheck" . }}{{ end }}
-			{{- with .Sequence }}{{ range .Choices }}{{ template "choiceCheck" . }}{{ end }}{{ end }}
+			{{- with .Sequence }}{{ range .Choices }}{{ template "choiceCheck" . }}{{ end }}{{- template "minOccursCheck" . -}}{{ end }}
 		{{- end }}
 		{{- range .Attributes }}
 			{{ if eq .Use "optional" }}if v.{{ .GoName }} != nil { {{ end }}
@@ -34,8 +34,11 @@ import (
 			{{ if eq .MinOccurs "0" }}if v.{{ .GoName }} != nil { {{ end }}
 				{{- if eq .GoTypeName "SignatureEnvelope" -}}
 				{{- else if .Array -}}
+					{{- if and (ne .MaxOccurs "") (ne .MaxOccurs "1") (ne .MaxOccurs "unbounded") }}
+						fedwire.AddError(&errs, baseName+".{{ .GoName }}", fedwire.ValidateMaxOccurs(len(v.{{ .GoFieldName }}), {{ .MaxOccurs }}))
+					{{- end }}
 					for indx := range v.{{ .GoFieldName }} {
-						fedwire.AddError(&errs, baseName+".{{ .GoName }}", v.{{ .GoFieldName }}[indx].Validate())
+						fedwire.AddError(&errs, fmt.Sprintf("%s.{{ .GoName }}[%d]", baseName, indx), v.{{ .GoFieldName }}[indx].Validate())
 					}
 				{{- else -}}
 					fedwire.AddError(&errs, baseName+".{{ .GoName }}", v.{{ .GoFieldName }}.Validate())
@@ -64,7 +67,7 @@ import (
                         baseName := "{{ .GoName }}"
                         {{- end }}
 			{{- with .Choice }}{{ template "choiceCheck" . }}{{ end }}
-			{{- with .Sequence }}{{ range .Choices }}{{ template "choiceCheck" . }}{{ end }}{{ end }}
+			{{- with .Sequence }}{{ range .Choices }}{{ template "choiceCheck" . }}{{ end }}{{- template "minOccursCheck" . -}}{{ end }}
 			{{- if .ContainsText }}
 				fedwire.AddError(&errs, baseName+".Value", v.Value.Validate())
 			{{- end }}
@@ -77,8 +80,11 @@ import (
 				{{ if eq .MinOccurs "0" }}if v.{{ .GoName }} != nil { {{ end }}
 					{{- if eq .GoTypeName "SignatureEnvelope" -}}
 					{{- else if .Array -}}
+						{{- if and (ne .MaxOccurs "") (ne .MaxOccurs "1") (ne .MaxOccurs "unbounded") }}
+							fedwire.AddError(&errs, baseName+".{{ .GoName }}", fedwire.ValidateMaxOccurs(len(v.{{ .GoFieldName }}), {{ .MaxOccurs }}))
+						{{- end }}
 						for indx := range v.{{ .GoFieldName }} {
-							fedwire.AddError(&errs, baseName+".{{ .GoName }}", v.{{ .GoFieldName }}[indx].Validate())
+							fedwire.AddError(&errs, fmt.Sprintf("%s.{{ .GoName }}[%d]", baseName, indx), v.{{ .GoFieldName }}[indx].Validate())
 						}
 					{{- else -}}
 						fedwire.AddError(&errs, baseName+".{{ .GoName }}", v.{{ .GoFieldName }}.Validate())
@@ -194,5 +200,14 @@ import (
 				fedwire.AddError(&errs, baseName, fedwire.ValidateChoiceAtLeastOne(count, {{ range .Elements }}"{{ .GoFieldName }}", {{ end }}))
 			{{- end }}
 		}
+	{{- end -}}
+{{- end -}}
+
+{{/* minOccursCheck generates a check that required repeating elements in an XSD sequence meet minOccurs. */}}
+{{- define "minOccursCheck" -}}
+	{{- range .Elements }}
+		{{- if and .Array (ne .GoTypeName "SignatureEnvelope") (ne .MinOccurs "0") }}
+			fedwire.AddError(&errs, baseName+".{{ .GoName }}", fedwire.ValidateMinOccurs(len(v.{{ .GoFieldName }}), {{ if eq .MinOccurs "" }}1{{ else }}{{ .MinOccurs }}{{ end }}))
+		{{- end }}
 	{{- end }}
 {{ end }}

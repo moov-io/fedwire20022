@@ -1,3 +1,18 @@
+## v0.3.9 (Released 2026-12-17)
+
+BUILD
+
+- fix(deps): update module github.com/moov-io/base to v0.69.1 ([#95](https://github.com/moov-io/fedwire20022/pull/95))
+
+## v0.3.8 (Released 2026-12-10)
+
+BUILD
+
+- Update moov-io modules ([#94](https://github.com/moov-io/fedwire20022/pull/94))
+- chore(deps): update go toolchain directive to v1.27.5 ([#93](https://github.com/moov-io/fedwire20022/pull/93))
+- ci: bump the zizmor reusable workflow pin ([#92](https://github.com/moov-io/fedwire20022/pull/92))
+- ci: use Dependabot for GitHub Actions updates ([#91](https://github.com/moov-io/fedwire20022/pull/91))
+
 ## v0.3.7 (Released 2026-12-02)
 
 BUILD

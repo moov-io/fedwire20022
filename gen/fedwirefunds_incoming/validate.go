@@ -12,6 +12,7 @@ import (
 func (v FedwireFundsIncoming) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsIncoming"
+
 	if v.FedwireFundsTechnicalHeader != nil {
 		fedwire.AddError(&errs, baseName+".FedwireFundsTechnicalHeader", v.FedwireFundsTechnicalHeader.Validate())
 	}
@@ -24,6 +25,7 @@ func (v FedwireFundsIncoming) Validate() error {
 
 func (v FedwireFundsTechnicalHeader) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
+
 	if errs.Empty() {
 		return nil
 	}
@@ -131,6 +133,7 @@ func (v FedwireFundsIncomingMessage) Validate() error {
 func (v FedwireFundsCustomerCreditTransfer) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsCustomerCreditTransfer"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -142,6 +145,7 @@ func (v FedwireFundsCustomerCreditTransfer) Validate() error {
 func (v FedwireFundsFinancialInstitutionCreditTransfer) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsFinancialInstitutionCreditTransfer"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -153,6 +157,7 @@ func (v FedwireFundsFinancialInstitutionCreditTransfer) Validate() error {
 func (v FedwireFundsPaymentReturn) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsPaymentReturn"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -164,6 +169,7 @@ func (v FedwireFundsPaymentReturn) Validate() error {
 func (v FedwireFundsConnectionCheck) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsConnectionCheck"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -175,6 +181,7 @@ func (v FedwireFundsConnectionCheck) Validate() error {
 func (v FedwireFundsRetrievalRequest) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsRetrievalRequest"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -186,6 +193,7 @@ func (v FedwireFundsRetrievalRequest) Validate() error {
 func (v FedwireFundsReturnRequest) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsReturnRequest"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -197,6 +205,7 @@ func (v FedwireFundsReturnRequest) Validate() error {
 func (v FedwireFundsReturnRequestResponse) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsReturnRequestResponse"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -208,6 +217,7 @@ func (v FedwireFundsReturnRequestResponse) Validate() error {
 func (v FedwireFundsPaymentStatusRequest) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsPaymentStatusRequest"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -219,6 +229,7 @@ func (v FedwireFundsPaymentStatusRequest) Validate() error {
 func (v FedwireFundsDrawdownRequest) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsDrawdownRequest"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -230,6 +241,7 @@ func (v FedwireFundsDrawdownRequest) Validate() error {
 func (v FedwireFundsDrawdownResponse) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsDrawdownResponse"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -241,6 +253,7 @@ func (v FedwireFundsDrawdownResponse) Validate() error {
 func (v FedwireFundsAccountReportingRequest) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsAccountReportingRequest"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -252,6 +265,7 @@ func (v FedwireFundsAccountReportingRequest) Validate() error {
 func (v FedwireFundsMessageReject) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsMessageReject"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -263,6 +277,7 @@ func (v FedwireFundsMessageReject) Validate() error {
 func (v FedwireFundsInvestigationRequest) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsInvestigationRequest"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {
@@ -274,6 +289,7 @@ func (v FedwireFundsInvestigationRequest) Validate() error {
 func (v FedwireFundsInvestigationResponse) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FedwireFundsInvestigationResponse"
+
 	fedwire.AddError(&errs, baseName+".AppHdr", v.AppHdr.Validate())
 	fedwire.AddError(&errs, baseName+".Document", v.Document.Validate())
 	if errs.Empty() {

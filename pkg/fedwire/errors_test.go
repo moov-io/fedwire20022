@@ -35,6 +35,10 @@ func TestErrorCodes(t *testing.T) {
 	require.Equal(t, "AM09", ec.Code)
 	require.Equal(t, fedwire.ErrLogic, ec.Level)
 
+	ec = fedwire.IsError("9952")
+	require.NotNil(t, ec)
+	require.Equal(t, "Mapping Incompatibility Between Versions", ec.Description)
+
 	ec = fedwire.IsError("")
 	require.Nil(t, ec)
 

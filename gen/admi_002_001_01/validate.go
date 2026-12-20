@@ -24,6 +24,7 @@ func (v Document) Validate() error {
 func (v MessageReference) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "MessageReference"
+
 	fedwire.AddError(&errs, baseName+".Ref", v.Ref.Validate())
 	if errs.Empty() {
 		return nil
@@ -34,6 +35,7 @@ func (v MessageReference) Validate() error {
 func (v RejectionReason2) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "RejectionReason2"
+
 	fedwire.AddError(&errs, baseName+".RjctgPtyRsn", v.RjctgPtyRsn.Validate())
 	if v.RjctnDtTm != nil {
 		fedwire.AddError(&errs, baseName+".RjctnDtTm", v.RjctnDtTm.Validate())
@@ -56,6 +58,7 @@ func (v RejectionReason2) Validate() error {
 func (v Admi00200101) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "Admi00200101"
+
 	fedwire.AddError(&errs, baseName+".RltdRef", v.RltdRef.Validate())
 	fedwire.AddError(&errs, baseName+".Rsn", v.Rsn.Validate())
 	if errs.Empty() {
