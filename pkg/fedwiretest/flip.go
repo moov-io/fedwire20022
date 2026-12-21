@@ -48,26 +48,6 @@ func FlipMessageDirection(input []byte) ([]byte, error) {
 					},
 				},
 			})
-		case outgoingDoc.FedwireFundsOutgoingMessage.FedwireFundsMessageReject != nil:
-			msg := outgoingDoc.FedwireFundsOutgoingMessage.FedwireFundsMessageReject
-			return xml.Marshal(fedwirefunds_incoming.FedwireFundsIncoming{
-				FedwireFundsIncomingMessage: fedwirefunds_incoming.FedwireFundsIncomingMessage{
-					FedwireFundsMessageReject: &fedwirefunds_incoming.FedwireFundsMessageReject{
-						AppHdr:   msg.AppHdr,
-						Document: msg.Document,
-					},
-				},
-			})
-		case outgoingDoc.FedwireFundsOutgoingMessage.FedwireFundsPaymentReturn != nil:
-			msg := outgoingDoc.FedwireFundsOutgoingMessage.FedwireFundsPaymentReturn
-			return xml.Marshal(fedwirefunds_incoming.FedwireFundsIncoming{
-				FedwireFundsIncomingMessage: fedwirefunds_incoming.FedwireFundsIncomingMessage{
-					FedwireFundsPaymentReturn: &fedwirefunds_incoming.FedwireFundsPaymentReturn{
-						AppHdr:   msg.AppHdr,
-						Document: msg.Document,
-					},
-				},
-			})
 		case outgoingDoc.FedwireFundsOutgoingMessage.FedwireFundsFinancialInstitutionCreditTransfer != nil:
 			msg := outgoingDoc.FedwireFundsOutgoingMessage.FedwireFundsFinancialInstitutionCreditTransfer
 			return xml.Marshal(fedwirefunds_incoming.FedwireFundsIncoming{

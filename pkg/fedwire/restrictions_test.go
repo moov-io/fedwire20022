@@ -17,7 +17,7 @@ func TestValidateMultipleErrors(t *testing.T) {
 	var errs base.ErrorList = base.ErrorList{}
 	fedwire.AddError(&errs, "Max35Text", admi_007_001_01.Max35Text("B20230931145322200000057A11712044729M").Validate())
 	require.Len(t, errs, 1)
-	require.ErrorContains(t, errs.Err(), "Max35Text: B20230931145322200000057A11712044729M fails validation with length 37 <= required maxLength 35")
+	require.ErrorContains(t, errs.Err(), "Max35Text: B20230931145322200000057A11712044729M fails validation with length 37 > required maxLength 35")
 }
 
 func TestValidatePattern(t *testing.T) {
@@ -158,4 +158,36 @@ func TestValidateChoice(t *testing.T) {
 	require.NoError(t, fedwire.ValidateChoiceAtLeastOne(1, "A", "B"))
 	require.NoError(t, fedwire.ValidateChoiceAtLeastOne(3, "A", "B"))
 	require.ErrorContains(t, fedwire.ValidateChoiceAtLeastOne(0, "A", "B"), "requires one or more of (A, B)")
+}
+
+func TestAddErrorNestedPath(t *testing.T) {
+	var child base.ErrorList
+	fedwire.AddError(&child, "GroupHeader93.MsgId", fedwire.ValidateMinLength("", 1))
+
+	var parent base.ErrorList
+	fedwire.AddError(&parent, "FIToFICustomerCreditTransferV08.GrpHdr", child)
+
+	require.Len(t, parent, 1)
+	require.ErrorContains(t, parent.Err(), "FIToFICustomerCreditTransferV08.GrpHdr: GroupHeader93.MsgId:  fails validation with length 0 < required minLength 1")
+}
+
+func TestValidateRestrictionMessages(t *testing.T) {
+	require.ErrorContains(t, fedwire.ValidateMinLength("", 1), "length 0 < required minLength 1")
+	require.ErrorContains(t, fedwire.ValidateMaxLength("abcdef", 5), "length 6 > required maxLength 5")
+	require.ErrorContains(t, fedwire.ValidateMinInclusive(-5, 0), "-5 fails validation as it is < minInclusive 0")
+	require.ErrorContains(t, fedwire.ValidateMaxInclusive(5, 3), "5 fails validation as it is > maxInclusive 3")
+	require.ErrorContains(t, fedwire.ValidateMinExclusive(3.0, 3.0), "3 fails validation as it is <= minExclusive 3")
+	require.ErrorContains(t, fedwire.ValidateMaxExclusive(3, 3), "3 fails validation as it is >= maxExclusive 3")
+	require.ErrorContains(t, fedwire.ValidateFractionDigits("3.141592", 5), "length 6 > required fractionDigits 5")
+	require.ErrorContains(t, fedwire.ValidateTotalDigits("123456", 5), "length 6 > required totalDigits 5")
+}
+
+func TestValidateOccurs(t *testing.T) {
+	require.NoError(t, fedwire.ValidateMinOccurs(1, 1))
+	require.NoError(t, fedwire.ValidateMinOccurs(2, 1))
+	require.ErrorContains(t, fedwire.ValidateMinOccurs(0, 1), "requires at least 1 occurrence(s), found 0")
+
+	require.NoError(t, fedwire.ValidateMaxOccurs(0, 7))
+	require.NoError(t, fedwire.ValidateMaxOccurs(7, 7))
+	require.ErrorContains(t, fedwire.ValidateMaxOccurs(8, 7), "allows at most 7 occurrence(s), found 8")
 }

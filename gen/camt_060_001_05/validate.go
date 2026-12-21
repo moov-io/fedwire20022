@@ -3,6 +3,8 @@
 package camt_060_001_05
 
 import (
+	"fmt"
+
 	"github.com/moov-io/base"
 	"github.com/moov-io/fedwire20022/pkg/fedwire"
 )
@@ -34,7 +36,6 @@ func (v AccountIdentification4Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "IBAN", "Othr"))
 	}
-
 	if v.IBAN != nil {
 		fedwire.AddError(&errs, baseName+".IBAN", v.IBAN.Validate())
 	}
@@ -50,13 +51,16 @@ func (v AccountIdentification4Choice) Validate() error {
 func (v AccountReportingRequestV05) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "AccountReportingRequestV05"
+	fedwire.AddError(&errs, baseName+".RptgReq", fedwire.ValidateMinOccurs(len(v.RptgReq), 1))
+
 	fedwire.AddError(&errs, baseName+".GrpHdr", v.GrpHdr.Validate())
+
 	for indx := range v.RptgReq {
-		fedwire.AddError(&errs, baseName+".RptgReq", v.RptgReq[indx].Validate())
+		fedwire.AddError(&errs, fmt.Sprintf("%s.RptgReq[%d]", baseName, indx), v.RptgReq[indx].Validate())
 	}
 	if v.SplmtryData != nil {
 		for indx := range v.SplmtryData {
-			fedwire.AddError(&errs, baseName+".SplmtryData", v.SplmtryData[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.SplmtryData[%d]", baseName, indx), v.SplmtryData[indx].Validate())
 		}
 	}
 	if errs.Empty() {
@@ -78,7 +82,6 @@ func (v AccountSchemeName1Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -117,7 +120,6 @@ func (v AddressType3Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -143,7 +145,6 @@ func (v BalanceSubType1Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -169,7 +170,6 @@ func (v BalanceType10Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -185,6 +185,7 @@ func (v BalanceType10Choice) Validate() error {
 func (v BalanceType13) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "BalanceType13"
+
 	fedwire.AddError(&errs, baseName+".CdOrPrtry", v.CdOrPrtry.Validate())
 	if v.SubTp != nil {
 		fedwire.AddError(&errs, baseName+".SubTp", v.SubTp.Validate())
@@ -198,6 +199,7 @@ func (v BalanceType13) Validate() error {
 func (v BranchAndFinancialInstitutionIdentification6) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "BranchAndFinancialInstitutionIdentification6"
+
 	fedwire.AddError(&errs, baseName+".FinInstnId", v.FinInstnId.Validate())
 	if v.BrnchId != nil {
 		fedwire.AddError(&errs, baseName+".BrnchId", v.BrnchId.Validate())
@@ -211,6 +213,7 @@ func (v BranchAndFinancialInstitutionIdentification6) Validate() error {
 func (v BranchData3) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "BranchData3"
+
 	if v.Id != nil {
 		fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
 	}
@@ -232,6 +235,7 @@ func (v BranchData3) Validate() error {
 func (v CashAccount38) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "CashAccount38"
+
 	fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
 	if v.Tp != nil {
 		fedwire.AddError(&errs, baseName+".Tp", v.Tp.Validate())
@@ -264,7 +268,6 @@ func (v CashAccountType2Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -290,7 +293,6 @@ func (v ClearingSystemIdentification2Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -306,6 +308,7 @@ func (v ClearingSystemIdentification2Choice) Validate() error {
 func (v ClearingSystemMemberIdentification2) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "ClearingSystemMemberIdentification2"
+
 	if v.ClrSysId != nil {
 		fedwire.AddError(&errs, baseName+".ClrSysId", v.ClrSysId.Validate())
 	}
@@ -319,6 +322,7 @@ func (v ClearingSystemMemberIdentification2) Validate() error {
 func (v Contact4) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "Contact4"
+
 	if v.NmPrfx != nil {
 		fedwire.AddError(&errs, baseName+".NmPrfx", v.NmPrfx.Validate())
 	}
@@ -351,7 +355,7 @@ func (v Contact4) Validate() error {
 	}
 	if v.Othr != nil {
 		for indx := range v.Othr {
-			fedwire.AddError(&errs, baseName+".Othr", v.Othr[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.Othr[%d]", baseName, indx), v.Othr[indx].Validate())
 		}
 	}
 	if v.PrefrdMtd != nil {
@@ -366,6 +370,7 @@ func (v Contact4) Validate() error {
 func (v DateAndPlaceOfBirth1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "DateAndPlaceOfBirth1"
+
 	fedwire.AddError(&errs, baseName+".BirthDt", v.BirthDt.Validate())
 	if v.PrvcOfBirth != nil {
 		fedwire.AddError(&errs, baseName+".PrvcOfBirth", v.PrvcOfBirth.Validate())
@@ -381,6 +386,7 @@ func (v DateAndPlaceOfBirth1) Validate() error {
 func (v DatePeriodDetails1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "DatePeriodDetails1"
+
 	fedwire.AddError(&errs, baseName+".FrDt", v.FrDt.Validate())
 	if v.ToDt != nil {
 		fedwire.AddError(&errs, baseName+".ToDt", v.ToDt.Validate())
@@ -404,7 +410,6 @@ func (v EntryStatus1Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -430,7 +435,6 @@ func (v FinancialIdentificationSchemeName1Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -446,6 +450,7 @@ func (v FinancialIdentificationSchemeName1Choice) Validate() error {
 func (v FinancialInstitutionIdentification18) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "FinancialInstitutionIdentification18"
+
 	if v.BICFI != nil {
 		fedwire.AddError(&errs, baseName+".BICFI", v.BICFI.Validate())
 	}
@@ -473,6 +478,7 @@ func (v FinancialInstitutionIdentification18) Validate() error {
 func (v GenericAccountIdentification1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "GenericAccountIdentification1"
+
 	fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
 	if v.SchmeNm != nil {
 		fedwire.AddError(&errs, baseName+".SchmeNm", v.SchmeNm.Validate())
@@ -489,6 +495,7 @@ func (v GenericAccountIdentification1) Validate() error {
 func (v GenericFinancialIdentification1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "GenericFinancialIdentification1"
+
 	fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
 	if v.SchmeNm != nil {
 		fedwire.AddError(&errs, baseName+".SchmeNm", v.SchmeNm.Validate())
@@ -505,6 +512,7 @@ func (v GenericFinancialIdentification1) Validate() error {
 func (v GenericIdentification30) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "GenericIdentification30"
+
 	fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
 	fedwire.AddError(&errs, baseName+".Issr", v.Issr.Validate())
 	if v.SchmeNm != nil {
@@ -519,6 +527,7 @@ func (v GenericIdentification30) Validate() error {
 func (v GenericOrganisationIdentification1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "GenericOrganisationIdentification1"
+
 	fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
 	if v.SchmeNm != nil {
 		fedwire.AddError(&errs, baseName+".SchmeNm", v.SchmeNm.Validate())
@@ -535,6 +544,7 @@ func (v GenericOrganisationIdentification1) Validate() error {
 func (v GenericPersonIdentification1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "GenericPersonIdentification1"
+
 	fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
 	if v.SchmeNm != nil {
 		fedwire.AddError(&errs, baseName+".SchmeNm", v.SchmeNm.Validate())
@@ -551,6 +561,7 @@ func (v GenericPersonIdentification1) Validate() error {
 func (v GroupHeader77) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "GroupHeader77"
+
 	fedwire.AddError(&errs, baseName+".MsgId", v.MsgId.Validate())
 	fedwire.AddError(&errs, baseName+".CreDtTm", v.CreDtTm.Validate())
 	if v.MsgSndr != nil {
@@ -565,6 +576,7 @@ func (v GroupHeader77) Validate() error {
 func (v Limit2) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "Limit2"
+
 	fedwire.AddError(&errs, baseName+".Amt", v.Amt.Validate())
 	fedwire.AddError(&errs, baseName+".CdtDbtInd", v.CdtDbtInd.Validate())
 	if errs.Empty() {
@@ -576,6 +588,7 @@ func (v Limit2) Validate() error {
 func (v OrganisationIdentification29) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "OrganisationIdentification29"
+
 	if v.AnyBIC != nil {
 		fedwire.AddError(&errs, baseName+".AnyBIC", v.AnyBIC.Validate())
 	}
@@ -584,7 +597,7 @@ func (v OrganisationIdentification29) Validate() error {
 	}
 	if v.Othr != nil {
 		for indx := range v.Othr {
-			fedwire.AddError(&errs, baseName+".Othr", v.Othr[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.Othr[%d]", baseName, indx), v.Othr[indx].Validate())
 		}
 	}
 	if errs.Empty() {
@@ -606,7 +619,6 @@ func (v OrganisationIdentificationSchemeName1Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -622,6 +634,7 @@ func (v OrganisationIdentificationSchemeName1Choice) Validate() error {
 func (v OtherContact1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "OtherContact1"
+
 	fedwire.AddError(&errs, baseName+".ChanlTp", v.ChanlTp.Validate())
 	if v.Id != nil {
 		fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
@@ -645,7 +658,6 @@ func (v Party38Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "OrgId", "PrvtId"))
 	}
-
 	if v.OrgId != nil {
 		fedwire.AddError(&errs, baseName+".OrgId", v.OrgId.Validate())
 	}
@@ -671,7 +683,6 @@ func (v Party40Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Pty", "Agt"))
 	}
-
 	if v.Pty != nil {
 		fedwire.AddError(&errs, baseName+".Pty", v.Pty.Validate())
 	}
@@ -687,6 +698,7 @@ func (v Party40Choice) Validate() error {
 func (v PartyIdentification135) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "PartyIdentification135"
+
 	if v.Nm != nil {
 		fedwire.AddError(&errs, baseName+".Nm", v.Nm.Validate())
 	}
@@ -711,12 +723,13 @@ func (v PartyIdentification135) Validate() error {
 func (v PersonIdentification13) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "PersonIdentification13"
+
 	if v.DtAndPlcOfBirth != nil {
 		fedwire.AddError(&errs, baseName+".DtAndPlcOfBirth", v.DtAndPlcOfBirth.Validate())
 	}
 	if v.Othr != nil {
 		for indx := range v.Othr {
-			fedwire.AddError(&errs, baseName+".Othr", v.Othr[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.Othr[%d]", baseName, indx), v.Othr[indx].Validate())
 		}
 	}
 	if errs.Empty() {
@@ -738,7 +751,6 @@ func (v PersonIdentificationSchemeName1Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -754,6 +766,7 @@ func (v PersonIdentificationSchemeName1Choice) Validate() error {
 func (v PostalAddress24) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "PostalAddress24"
+
 	if v.AdrTp != nil {
 		fedwire.AddError(&errs, baseName+".AdrTp", v.AdrTp.Validate())
 	}
@@ -800,8 +813,9 @@ func (v PostalAddress24) Validate() error {
 		fedwire.AddError(&errs, baseName+".Ctry", v.Ctry.Validate())
 	}
 	if v.AdrLine != nil {
+		fedwire.AddError(&errs, baseName+".AdrLine", fedwire.ValidateMaxOccurs(len(v.AdrLine), 7))
 		for indx := range v.AdrLine {
-			fedwire.AddError(&errs, baseName+".AdrLine", v.AdrLine[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.AdrLine[%d]", baseName, indx), v.AdrLine[indx].Validate())
 		}
 	}
 	if errs.Empty() {
@@ -813,6 +827,7 @@ func (v PostalAddress24) Validate() error {
 func (v ProxyAccountIdentification1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "ProxyAccountIdentification1"
+
 	if v.Tp != nil {
 		fedwire.AddError(&errs, baseName+".Tp", v.Tp.Validate())
 	}
@@ -836,7 +851,6 @@ func (v ProxyAccountType1Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "Cd", "Prtry"))
 	}
-
 	if v.Cd != nil {
 		fedwire.AddError(&errs, baseName+".Cd", v.Cd.Validate())
 	}
@@ -852,6 +866,7 @@ func (v ProxyAccountType1Choice) Validate() error {
 func (v ReportingPeriod2) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "ReportingPeriod2"
+
 	fedwire.AddError(&errs, baseName+".FrToDt", v.FrToDt.Validate())
 	if v.FrToTm != nil {
 		fedwire.AddError(&errs, baseName+".FrToTm", v.FrToTm.Validate())
@@ -866,6 +881,7 @@ func (v ReportingPeriod2) Validate() error {
 func (v ReportingRequest5) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "ReportingRequest5"
+
 	if v.Id != nil {
 		fedwire.AddError(&errs, baseName+".Id", v.Id.Validate())
 	}
@@ -888,7 +904,7 @@ func (v ReportingRequest5) Validate() error {
 	}
 	if v.ReqdBalTp != nil {
 		for indx := range v.ReqdBalTp {
-			fedwire.AddError(&errs, baseName+".ReqdBalTp", v.ReqdBalTp[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.ReqdBalTp[%d]", baseName, indx), v.ReqdBalTp[indx].Validate())
 		}
 	}
 	if errs.Empty() {
@@ -900,6 +916,7 @@ func (v ReportingRequest5) Validate() error {
 func (v SequenceRange1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "SequenceRange1"
+
 	fedwire.AddError(&errs, baseName+".FrSeq", v.FrSeq.Validate())
 	fedwire.AddError(&errs, baseName+".ToSeq", v.ToSeq.Validate())
 	if errs.Empty() {
@@ -930,21 +947,23 @@ func (v SequenceRange1Choice) Validate() error {
 		}
 		fedwire.AddError(&errs, baseName, fedwire.ValidateChoice(count, "FrSeq", "ToSeq", "FrToSeq", "EQSeq", "NEQSeq"))
 	}
-
 	if v.FrSeq != nil {
 		fedwire.AddError(&errs, baseName+".FrSeq", v.FrSeq.Validate())
 	}
 	if v.ToSeq != nil {
 		fedwire.AddError(&errs, baseName+".ToSeq", v.ToSeq.Validate())
 	}
+
 	for indx := range v.FrToSeq {
-		fedwire.AddError(&errs, baseName+".FrToSeq", v.FrToSeq[indx].Validate())
+		fedwire.AddError(&errs, fmt.Sprintf("%s.FrToSeq[%d]", baseName, indx), v.FrToSeq[indx].Validate())
 	}
+
 	for indx := range v.EQSeq {
-		fedwire.AddError(&errs, baseName+".EQSeq", v.EQSeq[indx].Validate())
+		fedwire.AddError(&errs, fmt.Sprintf("%s.EQSeq[%d]", baseName, indx), v.EQSeq[indx].Validate())
 	}
+
 	for indx := range v.NEQSeq {
-		fedwire.AddError(&errs, baseName+".NEQSeq", v.NEQSeq[indx].Validate())
+		fedwire.AddError(&errs, fmt.Sprintf("%s.NEQSeq[%d]", baseName, indx), v.NEQSeq[indx].Validate())
 	}
 	if errs.Empty() {
 		return nil
@@ -955,6 +974,7 @@ func (v SequenceRange1Choice) Validate() error {
 func (v SupplementaryData1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "SupplementaryData1"
+
 	if v.PlcAndNm != nil {
 		fedwire.AddError(&errs, baseName+".PlcAndNm", v.PlcAndNm.Validate())
 	}
@@ -967,6 +987,7 @@ func (v SupplementaryData1) Validate() error {
 
 func (v SupplementaryDataEnvelope1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
+
 	if errs.Empty() {
 		return nil
 	}
@@ -976,6 +997,7 @@ func (v SupplementaryDataEnvelope1) Validate() error {
 func (v TimePeriodDetails1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "TimePeriodDetails1"
+
 	fedwire.AddError(&errs, baseName+".FrTm", v.FrTm.Validate())
 	if v.ToTm != nil {
 		fedwire.AddError(&errs, baseName+".ToTm", v.ToTm.Validate())
@@ -989,11 +1011,12 @@ func (v TimePeriodDetails1) Validate() error {
 func (v TransactionType2) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "TransactionType2"
+
 	fedwire.AddError(&errs, baseName+".Sts", v.Sts.Validate())
 	fedwire.AddError(&errs, baseName+".CdtDbtInd", v.CdtDbtInd.Validate())
 	if v.FlrLmt != nil {
 		for indx := range v.FlrLmt {
-			fedwire.AddError(&errs, baseName+".FlrLmt", v.FlrLmt[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.FlrLmt[%d]", baseName, indx), v.FlrLmt[indx].Validate())
 		}
 	}
 	if errs.Empty() {

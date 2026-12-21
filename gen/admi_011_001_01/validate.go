@@ -3,6 +3,8 @@
 package admi_011_001_01
 
 import (
+	"fmt"
+
 	"github.com/moov-io/base"
 	"github.com/moov-io/fedwire20022/pkg/fedwire"
 )
@@ -24,10 +26,11 @@ func (v Document) Validate() error {
 func (v Event1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "Event1"
+
 	fedwire.AddError(&errs, baseName+".EvtCd", v.EvtCd.Validate())
 	if v.EvtParam != nil {
 		for indx := range v.EvtParam {
-			fedwire.AddError(&errs, baseName+".EvtParam", v.EvtParam[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.EvtParam[%d]", baseName, indx), v.EvtParam[indx].Validate())
 		}
 	}
 	if v.EvtDesc != nil {
@@ -45,6 +48,7 @@ func (v Event1) Validate() error {
 func (v SupplementaryData1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "SupplementaryData1"
+
 	if v.PlcAndNm != nil {
 		fedwire.AddError(&errs, baseName+".PlcAndNm", v.PlcAndNm.Validate())
 	}
@@ -57,6 +61,7 @@ func (v SupplementaryData1) Validate() error {
 
 func (v SupplementaryDataEnvelope1) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
+
 	if errs.Empty() {
 		return nil
 	}
@@ -66,6 +71,7 @@ func (v SupplementaryDataEnvelope1) Validate() error {
 func (v SystemEventAcknowledgementV01) Validate() error {
 	var errs base.ErrorList = base.ErrorList{}
 	baseName := "SystemEventAcknowledgementV01"
+
 	fedwire.AddError(&errs, baseName+".MsgId", v.MsgId.Validate())
 	if v.OrgtrRef != nil {
 		fedwire.AddError(&errs, baseName+".OrgtrRef", v.OrgtrRef.Validate())
@@ -78,7 +84,7 @@ func (v SystemEventAcknowledgementV01) Validate() error {
 	}
 	if v.SplmtryData != nil {
 		for indx := range v.SplmtryData {
-			fedwire.AddError(&errs, baseName+".SplmtryData", v.SplmtryData[indx].Validate())
+			fedwire.AddError(&errs, fmt.Sprintf("%s.SplmtryData[%d]", baseName, indx), v.SplmtryData[indx].Validate())
 		}
 	}
 	if errs.Empty() {
