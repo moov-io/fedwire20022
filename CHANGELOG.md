@@ -1,3 +1,10 @@
+## v0.3.12 (Released 2026-12-31)
+
+BUILD
+
+- Update `github.com/moov-io/base` to v0.69.4 (#101)
+- Update GitHub Actions workflow dependencies (#100)
+
 ## v0.3.9 (Released 2026-12-17)
 
 BUILD
